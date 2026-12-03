@@ -1,6 +1,6 @@
 import {expect, test} from '@wordpress/e2e-test-utils-playwright'
 
-// Needs `cd graphql-wordpress-rest-api-route && lps composer push && lps acf push && lps hook push && lps api push`
+// Needs `cd graphql-wordpress-rest-api-route && lps composer push && lps acf push && lps hook push && lps route push`
 // to have run against the instance first (ACF active).
 const endpoint = '/?rest_route=/loopress-api/v1/graphql'
 

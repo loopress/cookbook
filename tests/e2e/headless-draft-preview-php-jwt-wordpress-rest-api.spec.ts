@@ -2,7 +2,7 @@ import {createHmac} from 'node:crypto'
 import {request, type APIRequestContext} from '@playwright/test'
 import {expect, test} from '@wordpress/e2e-test-utils-playwright'
 
-// Project: headless-draft-preview-php-jwt-wordpress-rest-api/ (lps composer push && lps api push).
+// Project: headless-draft-preview-php-jwt-wordpress-rest-api/ (lps composer push && lps route push).
 // The signing key is a site secret, never in the repo. Export the same value the site uses
 // (PREVIEW_JWT_SECRET constant or preview_jwt_secret option) as PREVIEW_JWT_SECRET to run the
 // whole loop, including the expired token. Without it only the "not configured" answer is checked.
@@ -23,7 +23,7 @@ test.describe('headless draft preview', () => {
 
   test.beforeAll(async ({}, info) => {
     anon = await request.newContext({baseURL: info.project.use.baseURL})
-    // The shared E2E workflow only boots WordPress, it does not run `lps api push`: without the routes there is nothing to test.
+    // The shared E2E workflow only boots WordPress, it does not run `lps route push`: without the routes there is nothing to test.
     deployed = (await (await anon.get(`${base}/preview/1`)).json()).code !== 'rest_no_route'
   })
 

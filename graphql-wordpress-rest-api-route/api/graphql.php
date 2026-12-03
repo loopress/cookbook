@@ -16,7 +16,7 @@ use GraphQL\Validator\Rules\QueryDepth;
 // instead of `get_post_meta()`, because both come from the field group this project's own
 // `acf/` deploys via `lps acf push`, attached to WordPress's own `post` type, not a custom
 // one, so this stays demonstrable without WooCommerce or any other plugin. The point is the
-// composition: a schema defined and synced by Loopress (ACF), read by a custom API route
+// composition: a schema defined and synced by Loopress (ACF), read by a custom REST route
 // also managed by Loopress (this file), in one request.
 final class GraphqlRoute
 {

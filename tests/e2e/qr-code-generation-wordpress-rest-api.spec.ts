@@ -1,7 +1,7 @@
 import {execSync} from 'node:child_process'
 import {expect, test} from '@wordpress/e2e-test-utils-playwright'
 
-// Needs `cd qr-code-generation-wordpress-rest-api && lps composer push && lps cpt push && lps meta push && lps api push`
+// Needs `cd qr-code-generation-wordpress-rest-api && lps composer push && lps cpt push && lps meta push && lps route push`
 // to have run against the instance first.
 //
 // `_customer_id` is protected post meta: WordPress refuses to write it over REST, and rightly so, it is the

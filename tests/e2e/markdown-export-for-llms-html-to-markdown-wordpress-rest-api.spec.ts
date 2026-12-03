@@ -1,13 +1,13 @@
 import {expect, test} from '@wordpress/e2e-test-utils-playwright'
 
-// Needs `cd markdown-export-for-llms-html-to-markdown-wordpress-rest-api && lps composer push && lps api push`
+// Needs `cd markdown-export-for-llms-html-to-markdown-wordpress-rest-api && lps composer push && lps route push`
 // to have run against the instance first.
 const route = (id: number | string) => `/?rest_route=/loopress-api/v1/markdown/${id}`
 
 const blocks = `<!-- wp:heading --><h2 class="wp-block-heading">Why</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Read the <a href="https://loopress.dev">docs</a>, <em>then</em> ship. Café ☕</p><!-- /wp:paragraph -->
 <!-- wp:list --><ul><li>Git</li><li>CI</li></ul><!-- /wp:list -->
-<!-- wp:code --><pre class="wp-block-code"><code>lps api push</code></pre><!-- /wp:code -->`
+<!-- wp:code --><pre class="wp-block-code"><code>lps route push</code></pre><!-- /wp:code -->`
 
 test.describe('markdown export route', () => {
   let published: number
@@ -44,7 +44,7 @@ test.describe('markdown export route', () => {
     expect(body).toContain('*then*')
     expect(body).toContain('Café ☕')
     expect(body).toMatch(/^- +Git$/m)
-    expect(body).toContain('```\nlps api push\n```')
+    expect(body).toContain('```\nlps route push\n```')
     expect(body).not.toContain('<')
   })
 

@@ -1,6 +1,6 @@
 import {expect, test, type RequestUtils} from '@wordpress/e2e-test-utils-playwright'
 
-// Needs `cd ical-calendar-feed-eluceo-ical-wordpress-rest-api && lps composer push && lps cpt push && lps meta push && lps api push`
+// Needs `cd ical-calendar-feed-eluceo-ical-wordpress-rest-api && lps composer push && lps cpt push && lps meta push && lps route push`
 // to have run against the instance first.
 const feed = '/?rest_route=/loopress-api/v1/events-calendar'
 

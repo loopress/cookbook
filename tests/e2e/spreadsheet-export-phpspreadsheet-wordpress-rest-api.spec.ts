@@ -5,7 +5,7 @@ import {join} from 'node:path'
 import {request, type APIRequestContext} from '@playwright/test'
 import {expect, test} from '@wordpress/e2e-test-utils-playwright'
 
-// Project: spreadsheet-export-phpspreadsheet-wordpress-rest-api/ (lps composer push, activate WooCommerce, lps api push).
+// Project: spreadsheet-export-phpspreadsheet-wordpress-rest-api/ (lps composer push, activate WooCommerce, lps route push).
 // The spec creates its own completed order through the WooCommerce REST API, so it does not depend on seeded data.
 const route = '/index.php?rest_route=/loopress-api/v1/orders-export'
 const xlsxType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'

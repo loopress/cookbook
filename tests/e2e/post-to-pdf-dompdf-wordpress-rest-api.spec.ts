@@ -2,7 +2,7 @@ import {inflateSync} from 'node:zlib'
 
 import {expect, test} from '@wordpress/e2e-test-utils-playwright'
 
-// Needs `cd post-to-pdf-dompdf-wordpress-rest-api && lps composer push && lps api push`
+// Needs `cd post-to-pdf-dompdf-wordpress-rest-api && lps composer push && lps route push`
 // to have run against the instance first.
 const route = (id: number | string) => `/?rest_route=/loopress-api/v1/post-pdf/${id}`
 
