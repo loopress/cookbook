@@ -1,4 +1,10 @@
 {
   "$schema": "https://www.loopress.dev/schema/project-config.json",
-  "apiDir": "api"
+  "routeDir": "api",
+  "plugins": {
+    "advanced-custom-fields": {
+      "version": "latest",
+      "active": true
+    }
+  }
 }

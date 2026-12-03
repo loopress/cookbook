@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {expect, test} from '@wordpress/e2e-test-utils-playwright'
 
-// Needs `cd csv-import-league-csv-wordpress-rest-api && lps composer push && lps cpt push && lps api push`
+// Needs `cd csv-import-league-csv-wordpress-rest-api && lps composer push && lps cpt push && lps route push`
 // to have run against the instance first.
 const route = '/?rest_route=/loopress-api/v1/import-products'
 const csv = readFileSync(

@@ -2,7 +2,7 @@ import {createHmac} from 'node:crypto'
 import {request, type APIRequestContext} from '@playwright/test'
 import {expect, test} from '@wordpress/e2e-test-utils-playwright'
 
-// Project: stripe-webhook-signature-verification-wordpress-rest-api/ (lps composer push && lps api push).
+// Project: stripe-webhook-signature-verification-wordpress-rest-api/ (lps composer push && lps route push).
 // No Stripe account: the spec signs the payload itself with Stripe's scheme, t=<timestamp>,v1=<HMAC-SHA256 of "t.payload">.
 // The webhook secret is a site secret, never in the repo. Set the same value on the site
 // (`wp option update stripe_webhook_secret <secret>`) and export it as STRIPE_WEBHOOK_SECRET.
@@ -21,7 +21,7 @@ test.describe('stripe webhook signature', () => {
 
   test.beforeAll(async ({}, info) => {
     anon = await request.newContext({baseURL: info.project.use.baseURL})
-    // The shared E2E workflow only boots WordPress, it does not run `lps api push`: without the route there is nothing to test.
+    // The shared E2E workflow only boots WordPress, it does not run `lps route push`: without the route there is nothing to test.
     deployed = (await (await anon.post(route, {data: '{}', headers: {'Content-Type': 'application/json'}})).json()).code !== 'rest_no_route'
   })
 

@@ -18,7 +18,7 @@ test:
     # Each cookbook-mapped recipe is its own self-contained project (own loopress.json +
     # composer.json), pushed from its own directory. See obsidian/Product/Cookbook
     # Content Pipeline.md.
-    - cd post-to-pdf-dompdf-wordpress-rest-api && lps composer push && lps api push && cd ..
+    - cd post-to-pdf-dompdf-wordpress-rest-api && lps composer push && lps route push && cd ..
     # composer push only installs WooCommerce's files. `lps plugin push` refuses outright
     # whenever a project has its own composer.json (composer.json is authoritative for
     # plugins there), so there is no CLI command for this today. Activate it the same way
@@ -32,7 +32,7 @@ test:
       URL=$(jq -r '.projects.ci.environments.local.url' "$CONFIG")
       curl -sf -u "$TOKEN" -X PUT "$URL/wp-json/wp/v2/plugins/woocommerce/woocommerce" \
         -H 'Content-Type: application/json' -d '{"status":"active"}' > /dev/null
-      lps api push
+      lps route push
       cd ..
     - |
       cd instant-search-algolia-woocommerce-hooks
@@ -44,15 +44,15 @@ test:
         -H 'Content-Type: application/json' -d '{"status":"active"}' > /dev/null
       lps hook push
       cd ..
-    - cd image-resizing-intervention-image-wordpress-rest-api && lps composer push && lps api push && npm --prefix apps/image-shapes ci && npm --prefix apps/image-shapes run build && lps app push -y && cd ..
-    - cd graphql-wordpress-rest-api-route && lps plugin push --activate && lps acf push && lps hook push && lps api push && cd ..
-    - cd qr-code-generation-wordpress-rest-api && lps composer push && lps cpt push && lps meta push && lps api push && npm --prefix apps/ticket ci && npm --prefix apps/ticket run build && lps app push -y && cd ..
+    - cd image-resizing-intervention-image-wordpress-rest-api && lps composer push && lps route push && npm --prefix apps/image-shapes ci && npm --prefix apps/image-shapes run build && lps app push -y && cd ..
+    - cd graphql-wordpress-rest-api-route && lps plugin push --activate && lps acf push && lps hook push && lps route push && cd ..
+    - cd qr-code-generation-wordpress-rest-api && lps composer push && lps cpt push && lps meta push && lps route push && npm --prefix apps/ticket ci && npm --prefix apps/ticket run build && lps app push -y && cd ..
 
 deploy:
   stage: deploy
   extends: .loopress-bootstrap
   script:
-    - cd post-to-pdf-dompdf-wordpress-rest-api && lps composer push && lps api push && cd ..
+    - cd post-to-pdf-dompdf-wordpress-rest-api && lps composer push && lps route push && cd ..
     - |
       cd spreadsheet-export-phpspreadsheet-wordpress-rest-api
       lps composer push
@@ -61,7 +61,7 @@ deploy:
       URL=$(jq -r '.projects.ci.environments.local.url' "$CONFIG")
       curl -sf -u "$TOKEN" -X PUT "$URL/wp-json/wp/v2/plugins/woocommerce/woocommerce" \
         -H 'Content-Type: application/json' -d '{"status":"active"}' > /dev/null
-      lps api push
+      lps route push
       cd ..
     - |
       cd instant-search-algolia-woocommerce-hooks
@@ -73,9 +73,9 @@ deploy:
         -H 'Content-Type: application/json' -d '{"status":"active"}' > /dev/null
       lps hook push
       cd ..
-    - cd image-resizing-intervention-image-wordpress-rest-api && lps composer push && lps api push && npm --prefix apps/image-shapes ci && npm --prefix apps/image-shapes run build && lps app push -y && cd ..
-    - cd graphql-wordpress-rest-api-route && lps plugin push --activate && lps acf push && lps hook push && lps api push && cd ..
-    - cd qr-code-generation-wordpress-rest-api && lps composer push && lps cpt push && lps meta push && lps api push && npm --prefix apps/ticket ci && npm --prefix apps/ticket run build && lps app push -y && cd ..
+    - cd image-resizing-intervention-image-wordpress-rest-api && lps composer push && lps route push && npm --prefix apps/image-shapes ci && npm --prefix apps/image-shapes run build && lps app push -y && cd ..
+    - cd graphql-wordpress-rest-api-route && lps plugin push --activate && lps acf push && lps hook push && lps route push && cd ..
+    - cd qr-code-generation-wordpress-rest-api && lps composer push && lps cpt push && lps meta push && lps route push && npm --prefix apps/ticket ci && npm --prefix apps/ticket run build && lps app push -y && cd ..
   needs:
     - test
   rules:
