@@ -1,6 +1,5 @@
 {
   "require": {
-    "phpoffice/phpspreadsheet": "^5.9",
-    "wpackagist-plugin/woocommerce": "*"
+    "phpoffice/phpspreadsheet": "^5.9"
   }
 }

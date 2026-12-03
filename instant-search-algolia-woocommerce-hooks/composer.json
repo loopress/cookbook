@@ -1,6 +1,5 @@
 {
   "require": {
-    "algolia/algoliasearch-client-php": "^4.0",
-    "wpackagist-plugin/woocommerce": "*"
+    "algolia/algoliasearch-client-php": "^4.0"
   }
 }
